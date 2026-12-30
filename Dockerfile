@@ -19,4 +19,10 @@ ENV MAUTIC_TRUSTED_PROXIES=$MAUTIC_TRUSTED_PROXIES
 ENV MAUTIC_URL=$MAUTIC_URL
 ENV MAUTIC_ADMIN_EMAIL=$MAUTIC_ADMIN_EMAIL
 ENV MAUTIC_ADMIN_PASSWORD=$MAUTIC_ADMIN_PASSWORD
-ENV PHP_INI_DATE_TIMEZONE='UTC'
+ENV PHP_INI_DATE_TIMEZONE='America/Sao_Paulo'
+ENV TZ=America/Sao_Paulo
+
+COPY mautic.cron /opt/mautic/cron/mautic
+COPY entrypoint_cron_web.sh /entrypoint_cron_web.sh
+ENTRYPOINT ["/bin/bash", "/entrypoint_cron_web.sh"]
+
