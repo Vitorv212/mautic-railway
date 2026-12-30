@@ -1,4 +1,4 @@
-FROM mautic/mautic:latest
+FROM mautic/mautic@sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99
 
 ARG MAUTIC_DB_HOST
 ARG MAUTIC_DB_PORT
